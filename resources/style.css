@@ -16,18 +16,33 @@
 :root {
     --hue-1: 0;
     --hue-2: 0;
-    --bg-color: #ffffff;
+    --bg-color: #f8f9fa;
     --main-color-1: #000000;
     --main-color-dark-1: #1a1a1a;
     --main-color-2: #000000;
     --main-color-dark-2: #1a1a1a;
-    --bg-color-1: #ffffff;
+    --bg-color-1: #f8f9fa;
     --bg-color-2: #ffffff;
-    --bg-color-3: #f5f5f5;
-    --bg-color-transparent: rgba(255, 255, 255, 0.8);
+    --bg-color-3: #f0f1f3;
+    --bg-color-transparent: rgba(248, 249, 250, 0.8);
     --heading-color: #000000;
     --text-color: #666666;
     --section-padding: 7rem;
+}
+
+/* Dark mode colors */
+[data-theme="dark"] {
+    --bg-color: #0a1628;
+    --main-color-1: #ffffff;
+    --main-color-dark-1: #e0e0e0;
+    --main-color-2: #ffffff;
+    --main-color-dark-2: #e0e0e0;
+    --bg-color-1: #0f1f3a;
+    --bg-color-2: #0f1f3a;
+    --bg-color-3: #1a2942;
+    --bg-color-transparent: rgba(10, 22, 40, 0.8);
+    --heading-color: #ffffff;
+    --text-color: #b0b0b0;
 }
 
 
@@ -205,6 +220,11 @@ header.scrolled {
     -webkit-backdrop-filter: blur(15px);
 }
 
+[data-theme="dark"] header.scrolled {
+    background-color: rgba(10, 22, 40, 0.95);
+    box-shadow: 0 5px 20px 0.1px rgba(255, 255, 255, 0.1);
+}
+
 header .logo {
     height: auto;
     display: flex;
@@ -310,105 +330,35 @@ nav.container {
     filter: brightness(95%);
 }
 
+.dark-mode-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    margin-left: 2rem;
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+}
+
+.toggle-icon {
+    width: 28px;
+    height: 28px;
+    transition: 0.3s;
+}
+
+[data-theme="dark"] .toggle-icon {
+    filter: invert(1) brightness(2);
+}
+
 /* ------ Showcase Area Styling ------ */
 
-.showcase-area {
-    padding: 120px 0;
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-    background: var(--bg-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    margin-top: 4rem;
-}
-
-.hero-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.showcase-area .container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-    max-width: 100%;
-    padding: 0 3rem;
-}
-
-.showcase-area .sub-heading {
-    margin-bottom: 0.7rem;
-    animation: slideInDown 0.8s ease-out;
-    border: none;
-    padding: 0;
-    text-align: left;
-    font-size: 1.1rem;
-    font-style: italic;
-    color: var(--text-color);
-    align-self: flex-start;
-    width: 100%;
-}
-
-.showcase-area .heading {
-    font-size: clamp(4rem, 12vw, 9rem);
-    font-family: "Poppins", sans-serif;
-    font-weight: 700;
-    line-height: 0.9;
-    animation: slideInUp 1s ease-out 0.2s both;
-    margin: 1rem 0 0;
-    display: block;
-    width: 100%;
-}
-
-.showcase-area .heading {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.showcase-area .first-name {
-    display: block;
-    text-align: left;
-    margin-top: .5rem;
-    margin-bottom: 1.5rem;
-}
-
-.showcase-area .last-name {
-    display: block;
-    text-align: left;
-    margin-left: 8%;  /* Adjust this value to fine-tune alignment */
-}
-
-.showcase-area .text {
-    margin: 0.8rem 0;
-    animation: slideInLeft 1.2s ease-out 0.4s both;
-    display: none;
-}
-
-.showcase-area .cta {
-    animation: slideInUp 1.4s ease-out 0.6s both;
-    margin-top: 10.5rem;
-    justify-content: center;
-}
-
-.showcase-area .cta .btn {
-    margin: 0;
-    padding: 0.65rem 1.5rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    background: #000;
-    color: #fff;
-    border-radius: 0;
-}
-
+/* Animation keyframes - keeping these as they can't be directly replaced by Tailwind */
 @keyframes slideInDown {
     from {
         opacity: 0;
@@ -429,6 +379,19 @@ nav.container {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* Animation utility classes */
+.animate-slideInDown {
+    animation: slideInDown 0.8s ease-out;
+}
+
+.animate-slideInUp {
+    animation: slideInUp 1s ease-out 0.2s both;
+}
+
+.animate-slideInUpDelay {
+    animation: slideInUp 1.4s ease-out 0.6s both;
 }
 
 /* ------ About-me Section Styling ------ */
@@ -806,14 +769,19 @@ nav.container {
 }
 
 .contact-form {
-    background: #ffffff;
+    background: var(--bg-color-2);
     border-radius: 12px;
     padding: 3rem;
     display: flex;
     flex-direction: column;
     width: 100%;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    border: 1px solid #f0f0f0;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .contact-form {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .contact-form h3 {
@@ -827,8 +795,8 @@ nav.container {
 .form-input {
     display: inline-block;
     padding: 0.95rem 1.25rem;
-    background: #fafafa;
-    border: 1.5px solid #e5e5e5;
+    background: var(--bg-color-3);
+    border: 1.5px solid rgba(0, 0, 0, 0.08);
     width: 100%;
     border-radius: 8px;
     font-family: inherit;
@@ -840,19 +808,30 @@ nav.container {
     margin-bottom: 1.5rem;
 }
 
+[data-theme="dark"] .form-input {
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+}
+
 .form-input::placeholder {
-    color: rgba(0, 0, 0, 0.35);
+    color: var(--text-color);
+    opacity: 0.5;
 }
 
 .form-input:hover {
-    background: #ffffff;
-    border-color: #d0d0d0;
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .form-input:hover {
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
 .form-input:focus {
-    background: #ffffff;
     border-color: var(--main-color-1);
     box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .form-input:focus {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
 }
 
 textarea.form-input {
@@ -873,10 +852,16 @@ textarea.form-input {
     padding: 1rem 2rem;
     font-weight: 600;
     letter-spacing: 0.5px;
+    background-color: var(--main-color-1);
+    color: var(--bg-color);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     transition: 0.3s ease;
     border: none;
     cursor: pointer;
+}
+
+[data-theme="dark"] .contact-form .btn {
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
 }
 
 .contact-form .btn:hover {

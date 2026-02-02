@@ -7,7 +7,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Richlynn Gonzalgo</title>
 
-    <script src="./js/base-toggle.js"></script>
+    <script>
+        // Detect if running locally (Live Server usually uses localhost or 127.0.0.1)
+        if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+            // Remove any <base> tag so relative paths work locally
+            document.querySelector("base")?.remove();
+        } else {
+            // Add <base> tag for GitHub Pages deployment
+            const base = document.createElement("base");
+            base.href = "/portfolio/";
+            document.head.appendChild(base);
+        }
+    </script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -15,7 +26,7 @@
     <!-- CSS stylesheets -->
     <link rel="stylesheet" href="https://unicons.iconscout.com">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./resources/style.css">
 
     <link rel="icon" type="image/x-icon" href="./assets/logo3_inverted.png">
     
@@ -45,23 +56,29 @@
                     <li>
                         <a href="#contact" class="nav-link">Contact</a>
                     </li>
+                    <li>
+                    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+                        <img src="./assets/toggle-left.svg" alt="Dark mode toggle" class="toggle-icon" id="toggleIcon">
+                    </button>
+                    </li>
                 </ul>
                 <span class="nav-underline" aria-hidden="true"></span>
             </div>
+
         </nav>
     </header>
 
     <main>
-        <section class="showcase-area" id="home">
-            <div class="container hero-container">
-                <div class="showcase-info">
-                    <h3 class="sub-heading">Hello there, I'm</h3>
-                    <h1 class="heading">
-                        <span class="first-name">Richlynn</span>
-                        <span class="last-name">Gonzalgo</span>
+        <section class="showcase-area min-h-screen flex items-center justify-center py-32 px-12 mt-16 overflow-hidden" id="home" style="background-color: var(--bg-color);">
+            <div class="container flex flex-col justify-center items-center text-center w-full max-w-full">
+                <div class="showcase-info w-auto flex flex-col items-start">
+                    <h3 class="sub-heading text-left text-base italic mb-3 animate-slideInDown" style="border: none; padding: 0;">Hello there, I'm</h3>
+                    <h1 class="heading font-bold flex flex-col items-start my-4 animate-slideInUp" style="font-size: clamp(4rem, 12vw, 9rem); line-height: 0.9;">
+                        <span class="first-name block text-left mt-2 mb-6">Richlynn</span>
+                        <span class="last-name block text-left" style="margin-left: 8%;">Gonzalgo</span>
                     </h1>
-                    <div class="cta">
-                        <a href="#contact" class="btn">Contact Me</a>
+                    <div class="cta w-full flex items-center justify-center animate-slideInUpDelay" style="margin-top: 10.5rem;">
+                        <a href="#contact" class="btn inline-block px-6 py-3 text-xs font-bold uppercase tracking-widest transition-all duration-300 hover:scale-110" style="background-color: var(--main-color-1); color: var(--bg-color);">Contact Me</a>
                     </div>
                 </div>
             </div>
@@ -229,8 +246,7 @@
     </footer>
 
     <!-- javscript files -->
-    <script src="./js/app.js"></script>
-    <script src="./js/nav-link_highlight.js"></script>
+    <script src="./resources/script.js"></script>
 
 </body>
 
