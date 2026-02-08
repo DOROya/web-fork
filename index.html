@@ -11,7 +11,7 @@
         <link rel="stylesheet" href="main.css">
 
         <!-- custom font -->
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
         <!-- tailwind -->
         <script src="https://cdn.tailwindcss.com"></script>
@@ -23,150 +23,114 @@
 
     <body>
 
-        <!-- <section class="section">
-
-            <div id="parent">
-
-                <div class="child">Box 1</div>
-                <div class="child">Box 2</div>
-                <div class="child">Box 3</div>
-                <div class="child">Box 4</div>
-
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center px-4 py-12 bw-hero">
+            <div class="max-w-4xl w-full text-center">
+                <div class="mb-6 md:mb-8">
+                    <div class="inline-block p-4 rounded-full bw-icon-circle mb-6">
+                        <svg class="w-12 h-12 md:w-16 md:h-16 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black bw-title mb-4 md:mb-6 leading-tight">
+                    Get In Touch
+                </h1>
+                <p class="text-base md:text-lg lg:text-xl bw-subtitle mb-8 md:mb-12 max-w-2xl mx-auto px-4">
+                    Have a question or want to work together? Send me a message and I'll get back to you as soon as possible.
+                </p>
+                <a href="#contact" class="inline-block px-6 py-3 md:px-8 md:py-4 rounded-lg font-semibold text-sm md:text-base bw-button">
+                    Contact Me Now
+                </a>
             </div>
-
-        </section> -->
-
-
-
-
-
-
-
-
-        <section class="m-2 md:m-40">
-
-            <div class="flex flex-col gap-4 items-center md:flex-row md:justify-center">
-
-                <div class="w-80 h-80 flex items-center justify-center text-white font-bold rounded-lg bg-black">Box 1</div>
-                <div class="w-80 h-80 flex items-center justify-center text-white font-bold rounded-lg bg-black">Box 2</div>
-                <div class="w-80 h-80 flex items-center justify-center text-white font-bold rounded-lg bg-black">Box 3</div>
-                <div class="w-80 h-80 flex items-center justify-center text-white font-bold rounded-lg bg-black">Box 4</div>
-
-            </div>
-
         </section>
-       
-
-
-
-
-
-
-
-
-
-
-
-        <section class="overflow-hidden rounded-lg border border-gray-200 shadow-md m-40">
-
-            <table class="w-full border-collapse bg-white text-left text-sm text-gray-500 font-['Montserrat']">
-    
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th scope="col" class="px-6 py-4 font-bold text-gray-900">Part Name</th>
-                        <th scope="col" class="px-6 py-4 font-bold text-gray-900">Tailwind Class</th>
-                        <th scope="col" class="px-6 py-4 font-bold text-gray-900">Description</th>
-                    </tr>
-                </thead>
-
-                <tbody class="divide-y divide-gray-100 border-t border-gray-100">
-                    <tr class="hover:bg-gray-50 transition-colors">
-                        <td class="px-6 py-4 font-medium text-gray-900">Header Cell</td>
-                        <td class="px-6 py-4"><code>font-bold</code></td>
-                        <td>The <strong>&lt;th&gt;</strong> tag. It labels the column.</td>
-                    </tr>
-
-                    <tr class="hover:bg-gray-50 transition-colors">
-                        <td class="px-6 py-4 font-medium text-gray-900">Data Cell</td>
-                        <td class="px-6 py-4"><code>px-6 py-4</code></td>
-                        <td>The <strong>&lt;td&gt;</strong> tag. The actual content.</td>
-                    </tr>
-
-                    <tr class="hover:bg-gray-50 transition-colors">
-                        <td class="px-6 py-4 font-medium text-gray-900">Row Hover</td>
-                        <td class="px-6 py-4"><code>hover:bg-gray-50</code></td>
-                        <td>Changes the row background on mouse-over.</td>
-                    </tr>
-                </tbody>
-            </table>
-
-        </section>
-
-
-
-
-
-
-
-
-
 
         <section
         id="contact"
-        class="mb-20 py-20 container mx-auto px-6 min-h-screen flex flex-col justify-center bg-white"
+        class="py-12 md:py-20 px-4 md:px-6 min-h-screen flex flex-col justify-center bw-section"
         >
-        <h2 class="text-3xl text-gray-800 font-bold text-center mb-12">
-            Contact Me
-        </h2>
+        <div class="max-w-lg lg:max-w-xl mx-auto w-full">
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-8 md:mb-12 bw-title">
+                Contact Me
+            </h2>
 
-        <form class='w-full max-w-lg lg:max-w-xl mx-auto' id='contact-form' method='POST' name='contact'>
-            <input type="hidden" name="form-name" value="contact" />
+            <form class='w-full bw-card' id='contact-form' method='POST' name='contact'>
+                <input type="hidden" name="form-name" value="contact" />
 
-            <div class="mb-6">
-            <input
-                id="form-field"
-                name="name"
-                type="text"
-                placeholder="Your Name"
-                class="w-full px-4 py-2 border focus:outline-none focus:border-blue-500"
-                required
-            />
+                <div class="mb-4 md:mb-6">
+                <label for="name" class="block text-sm font-semibold mb-2 bw-label">Full Name</label>
+                <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Juan Dela Cruz"
+                    class="w-full px-4 py-3 rounded-lg transition-all bw-input"
+                    required
+                />
+                </div>
+
+                <div class="mb-4 md:mb-6">
+                <label for="contact" class="block text-sm font-semibold mb-2 bw-label">Contact Number</label>
+                <input
+                    id="contact"
+                    name="contact"
+                    type="tel"
+                    placeholder="09XX-XXX-XXXX"
+                    pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}"
+                    class="w-full px-4 py-3 rounded-lg transition-all bw-input"
+                    required
+                />
+                <p class="text-xs mt-1 bw-help">Format: 0XXX-XXX-XXXX</p>
+                </div>
+
+                <div class="mb-4 md:mb-6">
+                <label for="email" class="block text-sm font-semibold mb-2 bw-label">Email Address</label>
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="youremail@example.com"
+                    class="w-full px-4 py-3 rounded-lg transition-all bw-input"
+                    required
+                />
+                </div>
+
+                <div class="mb-4 md:mb-6">
+                <label for="message" class="block text-sm font-semibold mb-2 bw-label">Message</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Type your message here..."
+                    class="w-full px-4 py-3 rounded-lg transition-all resize-none bw-input"
+                    required
+                ></textarea>
+                </div>
+
+                <button
+                type="submit"
+                class="w-full text-sm md:text-base font-semibold tracking-wide rounded-lg px-6 py-3 md:py-4 mt-2 bw-button"
+                >
+                Send Message
+                </button>
+
+            </form>
+
+            <div
+                id="form-message"
+                class="mt-6 text-sm font-medium px-4 py-3 rounded-lg w-full text-center opacity-0 transition-opacity duration-300"
+                aria-hidden="true"
+            ></div>
+
+            <div class="mt-8 text-center">
+                <a href="submissions.html" class="inline-flex items-center font-semibold text-sm md:text-base bw-link">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                    View All Submissions
+                </a>
             </div>
-            <div class="mb-6">
-            <input
-                id="form-field"
-                type="email"
-                name="email"
-                placeholder="Imong Email"
-                class="w-full px-4 py-2 border focus:outline-none focus:border-blue-500"
-                required
-            />
-            </div>
-            <div class="mb-6">
-            <textarea
-                id="form-field"
-                name="message"
-                rows="4"
-                placeholder="Your Message"
-                class="w-full px-4 py-2 border focus:outline-none focus:border-blue-500"
-                required
-            ></textarea>
-            </div>
-
-            <button
-            type="submit"
-            class="cta-dark w-full bg-gray-800 text-gray-200 transition duration-300 text-xs font-medium tracking-widest border border-transparent px-6 py-3 mt-4 xl:mt-28 hover:bg-white hover:text-gray-800 hover:border hover:border-gray-800 md:px-12 md:text-sm"
-            >
-            SEND MESSAGE
-            </button>
-
-        </form>
-
-        <div
-            id="form-message"
-            class="mt-6 text-sm font-medium px-4 py-2 rounded w-full max-w-lg lg:max-w-xl mx-auto h-10 opacity-0"
-            aria-hidden="true"
-        ></div>
+        </div>
         </section>
 
 
